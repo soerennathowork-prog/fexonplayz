@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gaming News Hub</title>
+<style>
+  /* ======= CSS ======= */
+  :root {
+    --color-bg-light: #f9f9f9;
+    --color-text-light: #222;
+    --color-bg-dark: #121212;
+    --color-text-dark: #f0f0f0;
+    --color-accent: #ff5c5c;
+    --color-nav-bg-light: #eee;
+    --color-nav-bg-dark: #1f1f1f;
+    --transition-time: 0.3s;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dark);
+    transition: background-color var(--transition-time), color var(--transition-time);
+  }
+
+  body.light {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-light);
+  }
+
+  header {
+    background-color: var(--color-nav-bg-dark);
+    padding: 20px 0;
+    border-bottom: 2px solid var(--color-accent);
+    transition: background-color var(--transition-time);
+  }
+
+  body.light header {
+    background-color: var(--color-nav-bg-light);
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2.2em;
+    color: var(--color-accent);
+    text-align: center;
+  }
+
+  nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 10px 0 0;
+    margin: 0;
+    flex-wrap: wrap;
+  }
+
+  nav li {
+    margin: 0 15px;
+  }
+
+  nav a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s ease-in-out;
+    cursor: pointer;
+  }
+
+  nav a:hover,
+  nav a.active {
+    color: var(--color-accent);
+  }
+
+  main {
+    padding: 40px 0;
+  }
+
+  section {
+    margin-bottom: 60px;
+  }
+
+  /* News Artikel */
+  .news-article {
+    background-color: #1e1e1e;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--color-accent);
+    border-radius: 5px;
+    transition: background-color var(--transition-time), color var(--transition-time);
+  }
+
+  body.light .news-article {
+    background-color: #fff;
+    color: var(--color-text-light);
+  }
+
+  .news-article img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .news-article h3 {
+    margin-top: 0;
+  }
+
+  .news-article small {
+    display: block;
+    color: #aaa;
+    margin-bottom: 10px;
+  }
+
+  body.light .news-article small {
+    color: #666;
+  }
+
+  .news-article a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  /* Kategorien-Tabs */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: none;
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: background-color var(--transition-time), color var(--transition-time);
+  }
+
+  .tab-btn.active,
+  .tab-btn:hover {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  body.light .tab-btn {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  body.light .tab-btn.active,
+  body.light .tab-btn:hover {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  /* Kontaktformular */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: auto;
+  }
+
+  form label {
+    font-weight: bold;
+  }
+
+  form input,
+  form textarea {
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    resize: vertical;
+    transition: background-color var(--transition-time), color var(--transition-time), border-color var(--transition-time);
+  }
+
+  body.light form input,
+  body.light form textarea {
+    background-color: #fff;
+    color: var(--color-text-light);
+    border-color: #ccc;
+  }
+
+  form input:focus,
+  form textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  form button {
+    padding: 12px;
+    background-color: var(--color-accent);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color var(--transition-time);
+  }
+
+  form button:hover {
+    background-color: #e04e4e;
+  }
+
+  footer {
+    background-color: var(--color-nav-bg-dark);
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9em;
+    color: #aaa;
+    transition: background-color var(--transition-time);
+  }
+
+  body.light footer {
+    background-color: var(--color-nav-bg-light);
+    color: #666;
+  }
+
+  /* Suchfeld */
+  #search-container {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  #search {
+    width: 90%;
+    max-width: 400px;
+    padding: 10px;
+    border-radius: 25px;
+    border: none;
+    font-size: 1em;
+    outline: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav ul {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav li {
+      margin: 8px 0;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Gaming News Hub 🎮</h1>
+      <nav>
+        <ul>
+          <li><a href="#latest" class="nav-link active">Neueste News</a></li>
+          <li><a href="#pc" class="nav-link">PC</a></li>
+          <li><a href="#konsole" class="nav-link">Konsole</a></li>
+          <li><a href="#mobile" class="nav-link">Mobile</a></li>
+          <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+          <li><button id="toggle-theme" aria-label="Toggle Dark/Light Mode">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header
